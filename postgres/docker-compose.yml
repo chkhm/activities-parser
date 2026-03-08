@@ -1,0 +1,15 @@
+
+services:
+  db:
+    image: "postgres:16"
+    container_name: "garmin_postgres"
+    environment:
+      POSTGRES_PASSWORD: "my_password"
+      POSTGRES_DB: "garmin"
+    ports:
+      - "54320:5432"
+    volumes:
+      - my_dbdata:/var/lib/postgresql/data
+
+volumes:
+  my_dbdata:
