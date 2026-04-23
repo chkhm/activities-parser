@@ -64,15 +64,17 @@ Schema migrations are managed with `sqlx migrate`. If the Garmin data structure 
 
 ### 3. Statistics
 
-The application computes aggregate statistics across all activities in the database. Each statistic is implemented in its own dedicated function.
+The application calculates trivial statistics across the parsed activities. The trivial statistics are:
 
-Planned statistics:
-- **Total distance by activity type** — sum of `distance` grouped by `activityType`
-- **Average heart rate by activity type** — mean of `averageHR` grouped by `activityType`
-- **Total calories burned** — sum of `calories` across all activities
-- **Activity count by type** — number of activities per `activityType`
-- **Longest activity by duration** — activity with the maximum `duration`
-- **Total elevation gain** — sum of `elevationGain` across all activities
+- total number of new activities (not yet in the database)
+- total number of activities per type
+- total amount of workout time per type
+- total distance per type
+- total number of activities across all activities
+
+The goal is to give the user a check if the upload is complete and a rough idea of how much effort is in there.
+
+When the tool is executed it shall output these statistics at the end of the run to stdout in json format.
 
 ### 4. Error Handling
 
